@@ -1,0 +1,31 @@
+---
+title: "Personalizar QGIS con Python: Primera parte"
+author: "Valentina Ramírez Loaiza (valramirezlo)"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+  pdf:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    documentclass: scrreprt
+    geometry:
+      - top=25mm
+      - left=25mm
+      - right=25mm
+      - bottom=25mm
+---
+# ¡Hola PyQGIS!
+
+Incialemnte a través del desarrollo del código de Python en la QGIS, se elimina una columna de la tabla de atributos de la capa *shoreline*, en vez de realizarlo manualemnte. Para esto se utiliza el objeto `iface` que ejecuta el método `activeLayer()`. Luego, a través de `layer.starEditing()`, se pone la capa edición para que con el método ``deleteAtribute()` de la clase `QgsVectorLayer` elimine la segunda columna que corresponde al índice `1`. Por último, con el método `layer.commitChanges` guarde los cambios realizados y desactive el modo edición.
+
+# Entnedimiento de clases 
+El código que se desarrolla en esta sección inicia con la creación de una clase denominada `Car`a trvés de `class`. Antes de desarrollar todo, se define un variable de compartida para todos los coches que se desarrollarán `model= 'Civic'`, luego se construye un constructor mediante la función `__init__` que se ejecutará automáticamente el crear un carro, en este se define propiedades como `color`,`type`.Luego, con selft se accede a las varaibles de ese obejto y se definene, ya con los métodos `satart` y `stop` son las acciones que el coche pueda hacer.
+La herencia permite crear clases nuevas a patir de la clase genérica o incialemnte creada, se reutiliza el código. Para este caso se crea la clase  `Sedan` que será heredada de `Car`. A través de `super().__init__(color, type)`, se establece lo que hereda de `Car`que en ese caso sería `color` y `type`y luego se establece otra propiedad que searía `seats` propia de ese objeto. Finalmente `ElectricSedan` sería un `Sedan` y por ende `Car`, con la diferencia que tendría las propiedades anterioemnte mencionadas más `range_km`.
+Dentro de los conceptos implementados, se puede establecer que `self` se utiliza para acceder a un objeto que se está trabajando en ese momento. `super()` se utiliza para incluir lo heredado, evita reescribir código anterioremnte definido en la clase `Car`, finalemnte s epuede entender que heredar en clases funciona como un encadenamiento de atribuyos o propiedade que fluyen bajo una jerarquía que se va estableciendo. 
+
+# Uso de clases de PyQGIS
+## Calcular distancias 
